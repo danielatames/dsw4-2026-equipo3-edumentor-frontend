@@ -8,7 +8,8 @@ export interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { ruta: '/home', clave: 'nav.inicio' },
-  //falta:
-  //{ ruta: '/materias', clave: 'nav.materias' },
-  //{ ruta: '/disponibilidad', clave: 'nav.disponibilidad', roles: ['TUTOR'] },
+  { ruta: '/sesiones', clave: 'nav.sesiones' },
+  { ruta: '/materias', clave: 'nav.materias' },
+  { ruta: '/disponibilidad', clave: 'nav.disponibilidad', roles: ['TUTOR'] },
+  { ruta: '/tutores', clave: 'nav.tutores', roles: ['ESTUDIANTE', 'COORDINADOR'] },
 ];

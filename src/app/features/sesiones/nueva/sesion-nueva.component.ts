@@ -12,6 +12,7 @@ import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { forkJoin } from 'rxjs';
 import { Materia, TutorDisponible } from '../../../core/models/sesion.models';
+import { MODALIDADES, Modalidad } from '../../../core/models/tutoria.models';
 import { DisponibilidadService } from '../../../core/services/disponibilidad.service';
 import { MateriaService } from '../../../core/services/materia.service';
 import { SesionService } from '../../../core/services/sesion.service';
@@ -36,7 +37,7 @@ function fechaFutura(grupo: AbstractControl): ValidationErrors | null {
   return d && d.getTime() <= Date.now() ? { fechaPasada: true } : null;
 }
 
-type CampoReserva = 'materiaId' | 'tutorId' | 'fecha' | 'hora' | 'duracionMinutos' | 'tema';
+type CampoReserva = 'materiaId' | 'tutorId' | 'fecha' | 'hora' | 'duracionMinutos' | 'modalidad' | 'tema';
 
 function hoyLocal(): string {
   const d = new Date();
@@ -140,6 +141,19 @@ function hoyLocal(): string {
             }
 
             <div class="field">
+              <label for="reserva-modalidad">{{ 'nuevaSesion.modalidad' | translate }}</label>
+              <select id="reserva-modalidad" formControlName="modalidad">
+                <option [ngValue]="null">{{ 'nuevaSesion.elegir' | translate }}</option>
+                @for (m of modalidades; track m) {
+                  <option [ngValue]="m">{{ 'modalidades.' + m | translate }}</option>
+                }
+              </select>
+              @if (mostrarError('modalidad')) {
+                <p class="error" role="alert">{{ 'nuevaSesion.errorModalidad' | translate }}</p>
+              }
+            </div>
+
+            <div class="field">
               <label for="reserva-tema">{{ 'nuevaSesion.tema' | translate }}</label>
               <textarea id="reserva-tema" formControlName="tema" rows="3" maxlength="300"></textarea>
               @if (mostrarError('tema')) {
@@ -169,6 +183,7 @@ export class SesionNuevaComponent implements OnInit {
   private readonly disponibilidadesApi = inject(DisponibilidadService);
 
   readonly duraciones = DURACIONES;
+  readonly modalidades = MODALIDADES;
   readonly duracionMin = DURACION_MIN;
   readonly duracionMax = DURACION_MAX;
   readonly hoy = hoyLocal();
@@ -191,6 +206,7 @@ export class SesionNuevaComponent implements OnInit {
         Validators.min(DURACION_MIN),
         Validators.max(DURACION_MAX),
       ]),
+      modalidad: this.fb.control<Modalidad | null>(null, [Validators.required]),
       tema: this.fb.nonNullable.control('', [Validators.maxLength(300)]),
     },
     { validators: [fechaFutura] },
@@ -253,6 +269,7 @@ export class SesionNuevaComponent implements OnInit {
         materiaId: v.materiaId as number,
         fechaHora: combinarFechaHora(v.fecha, v.hora),
         duracionMinutos: v.duracionMinutos,
+        modalidad: v.modalidad as Modalidad,
         tema: v.tema.trim() || null,
       })
       .subscribe({

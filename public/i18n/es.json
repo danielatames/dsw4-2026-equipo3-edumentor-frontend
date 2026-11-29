@@ -2,7 +2,12 @@
   "app": {
     "name": "EduMentor Hub",
     "skip": "Saltar al contenido",
-    "logout": "Cerrar sesión"
+    "logout": "Cerrar sesión",
+    "salir": {
+      "titulo": "¿Cerrar sesión?",
+      "confirmar": "Sí, cerrar sesión",
+      "cancelar": "Cancelar"
+    }
   },
   "idioma": {
     "etiqueta": "Idioma",
@@ -74,6 +79,10 @@
     "PRESENTACION": "Presentación",
     "OTRO": "Otro"
   },
+  "modalidades": {
+    "VIRTUAL": "Virtual",
+    "PRESENCIAL": "Presencial"
+  },
   "sesion": {
     "volver": "Volver al inicio",
     "cargando": "Cargando sesión…",
@@ -83,7 +92,8 @@
     "fecha": "Fecha y hora",
     "duracion": "Duración",
     "minutos": "{{n}} minutos",
-    "tema": "Tema"
+    "tema": "Tema",
+    "modalidad": "Modalidad"
   },
   "recursos": {
     "titulo": "Recursos de estudio",
@@ -118,7 +128,11 @@
   },
   "nav": {
     "principal": "Navegación principal",
-    "sesiones": "Mis sesiones"
+    "sesiones": "Mis sesiones",
+    "inicio": "Inicio",
+    "materias": "Materias",
+    "disponibilidad": "Mi horario",
+    "tutores": "Tutores"
   },
   "dias": {
     "MONDAY": "Lunes",
@@ -178,6 +192,7 @@
     "fecha": "Fecha",
     "hora": "Hora de inicio",
     "duracion": "Duración",
+    "modalidad": "Modalidad",
     "tema": "Tema a tratar (opcional)",
     "enviar": "Solicitar sesión",
     "enviando": "Enviando…",
@@ -187,14 +202,112 @@
     "errorHora": "Seleccione una hora.",
     "errorPasada": "La fecha y la hora deben ser futuras.",
     "errorDuracion": "La duración debe estar entre {{min}} y {{max}} minutos.",
+    "errorModalidad": "Seleccione una modalidad.",
     "errorTema": "El tema no puede superar los 300 caracteres.",
     "avisoDisponibilidad": "Ese horario queda fuera de la disponibilidad del tutor, así que el sistema probablemente rechazará la solicitud.",
     "errorGenerico": "No se pudo solicitar la sesión."
-    "inicio": "Inicio"
   },
   "errores": {
     "red": "No se pudo conectar con el servidor. Revise su conexión e intente de nuevo.",
     "servidor": "Ocurrió un error en el servidor. Intente de nuevo en unos minutos.",
     "prohibido": "No tiene permiso para realizar esta acción."
+  },
+  "materias": {
+    "titulo": "Catálogo de materias",
+    "intro": "Consulte las materias en las que se ofrecen tutorías.",
+    "nueva": "Nueva materia",
+    "buscarNombre": "Buscar por nombre",
+    "filtroCarrera": "Carrera",
+    "todasCarreras": "Todas las carreras",
+    "buscar": "Buscar",
+    "limpiar": "Limpiar filtros",
+    "cargando": "Cargando materias…",
+    "errorCarga": "No se pudieron cargar las materias.",
+    "vacio": "No hay materias que coincidan con la búsqueda.",
+    "tabla": "Materias del catálogo",
+    "codigo": "Código",
+    "nombre": "Materia",
+    "carrera": "Carrera",
+    "creditos": "Créditos",
+    "acciones": "Acciones",
+    "editar": "Editar",
+    "eliminar": "Eliminar",
+    "ariaEditar": "Editar {{materia}}",
+    "ariaEliminar": "Eliminar {{materia}}",
+    "confirmarEliminar": "¿Eliminar {{materia}}? Esta acción no se puede deshacer.",
+    "si": "Sí, eliminar",
+    "no": "Cancelar",
+    "eliminada": "Materia eliminada.",
+    "errorEliminar": "No se pudo eliminar la materia.",
+    "creada": "Materia creada correctamente.",
+    "actualizada": "Materia actualizada correctamente.",
+    "paginacion": "Paginación del catálogo",
+    "anterior": "Anterior",
+    "siguiente": "Siguiente",
+    "pagina": "Página {{actual}} de {{total}} · {{n}} materias",
+    "form": {
+      "tituloNueva": "Nueva materia",
+      "tituloEditar": "Editar materia",
+      "intro": "Complete los datos de la materia. Todos los campos son obligatorios.",
+      "volver": "← Volver al catálogo",
+      "codigo": "Código",
+      "codigoAyuda": "Ejemplo: IF0009. Se guarda en mayúsculas.",
+      "nombre": "Nombre de la materia",
+      "carrera": "Carrera",
+      "creditos": "Créditos",
+      "errorCodigo": "Ingrese un código de máximo 20 caracteres.",
+      "errorNombre": "Ingrese un nombre de máximo 120 caracteres.",
+      "errorCarrera": "Ingrese una carrera de máximo 120 caracteres.",
+      "errorCreditos": "Los créditos deben ser un número entero entre {{min}} y {{max}}.",
+      "guardar": "Guardar materia",
+      "guardando": "Guardando…",
+      "cargando": "Cargando materia…",
+      "errorCarga": "No se pudo cargar la materia.",
+      "errorGenerico": "No se pudo guardar la materia."
+    }
+  },
+  "horario": {
+    "titulo": "Mi horario de tutorías",
+    "intro": "Indique los bloques de la semana en que puede dar tutorías. Los estudiantes solo podrán reservar dentro de sus bloques activos.",
+    "semana": "Mi semana",
+    "cargando": "Cargando su horario…",
+    "errorCarga": "No se pudo cargar su horario.",
+    "sinBloques": "Sin bloques",
+    "inactivo": "Inactivo",
+    "editar": "Editar",
+    "activar": "Activar",
+    "desactivar": "Desactivar",
+    "ariaEditar": "Editar bloque del {{dia}} de {{inicio}} a {{fin}}",
+    "ariaActivar": "Activar bloque del {{dia}} de {{inicio}} a {{fin}}",
+    "ariaDesactivar": "Desactivar bloque del {{dia}} de {{inicio}} a {{fin}}",
+    "creado": "Bloque agregado a su horario.",
+    "actualizado": "Bloque actualizado.",
+    "activado": "Bloque activado.",
+    "desactivado": "Bloque desactivado. Los estudiantes ya no podrán reservar en ese horario.",
+    "errorGuardar": "No se pudo guardar el bloque.",
+    "errorEstado": "No se pudo cambiar el estado del bloque.",
+    "form": {
+      "tituloNuevo": "Agregar bloque",
+      "tituloEditar": "Editar bloque",
+      "dia": "Día",
+      "inicio": "Hora de inicio",
+      "fin": "Hora de fin",
+      "errorInicio": "Seleccione la hora de inicio.",
+      "errorFin": "Seleccione la hora de fin.",
+      "errorOrden": "La hora de fin debe ser posterior a la hora de inicio.",
+      "agregar": "Agregar bloque",
+      "guardar": "Guardar cambios",
+      "guardando": "Guardando…",
+      "cancelar": "Cancelar edición"
+    }
+  },
+  "tutores": {
+    "titulo": "Tutores disponibles",
+    "intro": "Consulte qué días y en qué horarios atiende cada tutor.",
+    "cargando": "Cargando tutores…",
+    "errorCarga": "No se pudieron cargar los horarios de los tutores.",
+    "vacio": "Todavía no hay tutores con horarios disponibles.",
+    "filtro": "Tutor",
+    "todos": "Todos los tutores"
   }
 }

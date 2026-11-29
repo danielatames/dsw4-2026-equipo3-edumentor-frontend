@@ -89,6 +89,12 @@ const ACCIONES_CON_CONFIRMACION: readonly AccionSesion[] = ['rechazar', 'cancela
                   <dt>{{ 'sesion.duracion' | translate }}</dt>
                   <dd>{{ 'sesion.minutos' | translate: { n: s.duracionMinutos } }}</dd>
                 </div>
+                @if (s.modalidad) {
+                  <div>
+                    <dt>{{ 'sesion.modalidad' | translate }}</dt>
+                    <dd>{{ 'modalidades.' + s.modalidad | translate }}</dd>
+                  </div>
+                }
                 @if (s.tema) {
                   <div>
                     <dt>{{ 'sesion.tema' | translate }}</dt>

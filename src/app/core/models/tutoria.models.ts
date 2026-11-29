@@ -7,6 +7,11 @@ export type EstadoSesion =
   | 'CONCLUIDA'
   | 'EVALUADA';
 
+/** Modalidad en la que se imparte una sesión de tutoría. */
+export type Modalidad = 'VIRTUAL' | 'PRESENCIAL';
+
+export const MODALIDADES: readonly Modalidad[] = ['VIRTUAL', 'PRESENCIAL'];
+
 export type TipoArchivo = 'ENLACE' | 'PDF' | 'VIDEO' | 'DOCUMENTO' | 'PRESENTACION' | 'OTRO';
 
 export const TIPOS_ARCHIVO: readonly TipoArchivo[] = [
@@ -30,6 +35,7 @@ export interface Sesion {
   fechaFin: string;
   duracionMinutos: number;
   estado: EstadoSesion;
+  modalidad: Modalidad;
   tema: string | null;
 }
 
