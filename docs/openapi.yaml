@@ -1,0 +1,264 @@
+openapi: 3.0.3
+info:
+  title: EduMentor Hub - API de sesiones de tutoría
+  version: 1.1.0
+  description: |
+    Contrato de los endpoints de sesiones que consume este frontend.
+    Cambio de esta versión: las sesiones tienen el campo `modalidad` (VIRTUAL o PRESENCIAL),
+    obligatorio al solicitar una sesión y presente en todas las respuestas.
+servers:
+  - url: http://localhost:8080
+    description: Backend local
+security:
+  - bearerAuth: []
+tags:
+  - name: Sesiones
+    description: Solicitud, consulta y cambios de estado de las sesiones de tutoría.
+paths:
+  /sesiones:
+    get:
+      tags: [Sesiones]
+      summary: Listar sesiones
+      description: El backend decide qué ve cada rol (estudiante lo suyo, tutor lo que le piden, coordinador todo).
+      operationId: listarSesiones
+      parameters:
+        - name: estado
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/EstadoSesion'
+      responses:
+        '200':
+          description: Lista de sesiones.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SesionResponse'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+    post:
+      tags: [Sesiones]
+      summary: Solicitar una sesión
+      description: Solo el rol ESTUDIANTE. La sesión nace en estado SOLICITADA.
+      operationId: solicitarSesion
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SesionRequest'
+            examples:
+              virtual:
+                summary: Sesión virtual
+                value:
+                  tutorId: 2
+                  materiaId: 1
+                  fechaHora: '2026-12-07T08:30:00'
+                  duracionMinutos: 60
+                  modalidad: VIRTUAL
+                  tema: Derivadas
+              presencial:
+                summary: Sesión presencial
+                value:
+                  tutorId: 2
+                  materiaId: 1
+                  fechaHora: '2026-12-07T08:30:00'
+                  duracionMinutos: 60
+                  modalidad: PRESENCIAL
+                  tema: null
+      responses:
+        '201':
+          description: Sesión creada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SesionResponse'
+        '400':
+          description: Validación fallida (por ejemplo, `modalidad` ausente o con un valor distinto de VIRTUAL y PRESENCIAL).
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '409':
+          description: La sesión se traslapa con otra.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '422':
+          description: El horario queda fuera de la disponibilidad del tutor o la fecha ya pasó.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+  /sesiones/{id}:
+    get:
+      tags: [Sesiones]
+      summary: Obtener una sesión
+      operationId: obtenerSesion
+      parameters:
+        - $ref: '#/components/parameters/SesionId'
+      responses:
+        '200':
+          description: La sesión.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SesionResponse'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '404':
+          description: La sesión no existe.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+  /sesiones/{id}/{accion}:
+    patch:
+      tags: [Sesiones]
+      summary: Cambiar el estado de una sesión
+      description: Máquina de estados; la modalidad no cambia con estas acciones.
+      operationId: ejecutarAccionSesion
+      parameters:
+        - $ref: '#/components/parameters/SesionId'
+        - name: accion
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [aceptar, rechazar, cancelar, iniciar, concluir]
+      responses:
+        '200':
+          description: La sesión actualizada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SesionResponse'
+        '401':
+          $ref: '#/components/responses/NoAutenticado'
+        '409':
+          description: La transición no es válida para el estado actual.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    SesionId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+  responses:
+    NoAutenticado:
+      description: Falta el token o no es válido.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetail'
+  schemas:
+    Modalidad:
+      type: string
+      description: Cómo se realiza la sesión.
+      enum: [VIRTUAL, PRESENCIAL]
+    EstadoSesion:
+      type: string
+      enum: [SOLICITADA, ACEPTADA, RECHAZADA, CANCELADA, EN_CURSO, CONCLUIDA, EVALUADA]
+    SesionRequest:
+      type: object
+      required: [tutorId, materiaId, fechaHora, duracionMinutos, modalidad]
+      properties:
+        tutorId:
+          type: integer
+          format: int64
+        materiaId:
+          type: integer
+          format: int64
+        fechaHora:
+          type: string
+          format: date-time
+          description: LocalDateTime sin zona horaria, por ejemplo 2026-12-07T08:30:00.
+          example: '2026-12-07T08:30:00'
+        duracionMinutos:
+          type: integer
+          minimum: 30
+          maximum: 180
+        modalidad:
+          $ref: '#/components/schemas/Modalidad'
+        tema:
+          type: string
+          maxLength: 300
+          nullable: true
+    SesionResponse:
+      type: object
+      required:
+        - id
+        - estudianteId
+        - estudianteNombre
+        - tutorId
+        - tutorNombre
+        - materiaId
+        - materiaNombre
+        - fechaHora
+        - fechaFin
+        - duracionMinutos
+        - estado
+        - modalidad
+      properties:
+        id:
+          type: integer
+          format: int64
+        estudianteId:
+          type: integer
+          format: int64
+        estudianteNombre:
+          type: string
+        tutorId:
+          type: integer
+          format: int64
+        tutorNombre:
+          type: string
+        materiaId:
+          type: integer
+          format: int64
+        materiaNombre:
+          type: string
+        fechaHora:
+          type: string
+          format: date-time
+        fechaFin:
+          type: string
+          format: date-time
+        duracionMinutos:
+          type: integer
+        estado:
+          $ref: '#/components/schemas/EstadoSesion'
+        modalidad:
+          $ref: '#/components/schemas/Modalidad'
+        tema:
+          type: string
+          nullable: true
+    ProblemDetail:
+      type: object
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string

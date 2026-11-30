@@ -79,6 +79,10 @@
     "PRESENTACION": "Presentation",
     "OTRO": "Other"
   },
+  "modalidades": {
+    "VIRTUAL": "Virtual",
+    "PRESENCIAL": "In person"
+  },
   "sesion": {
     "volver": "Back to home",
     "cargando": "Loading session…",
@@ -88,7 +92,8 @@
     "fecha": "Date and time",
     "duracion": "Duration",
     "minutos": "{{n}} minutes",
-    "tema": "Topic"
+    "tema": "Topic",
+    "modalidad": "Mode"
   },
   "recursos": {
     "titulo": "Study resources",
@@ -187,6 +192,7 @@
     "fecha": "Date",
     "hora": "Start time",
     "duracion": "Duration",
+    "modalidad": "Mode",
     "tema": "Topic (optional)",
     "enviar": "Request session",
     "enviando": "Sending…",
@@ -196,6 +202,7 @@
     "errorHora": "Select a time.",
     "errorPasada": "The date and time must be in the future.",
     "errorDuracion": "Duration must be between {{min}} and {{max}} minutes.",
+    "errorModalidad": "Select a mode.",
     "errorTema": "The topic cannot exceed 300 characters.",
     "avisoDisponibilidad": "That time is outside the tutor's availability, so the system will probably reject the request.",
     "errorGenerico": "The session could not be requested."

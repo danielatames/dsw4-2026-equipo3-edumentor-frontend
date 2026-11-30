@@ -53,6 +53,12 @@ const ESTADOS_CON_RECURSOS: readonly EstadoSesion[] = ['ACEPTADA', 'EN_CURSO', '
                 <dt>{{ 'sesion.duracion' | translate }}</dt>
                 <dd>{{ 'sesion.minutos' | translate: { n: s.duracionMinutos } }}</dd>
               </div>
+              @if (s.modalidad) {
+                <div>
+                  <dt>{{ 'sesion.modalidad' | translate }}</dt>
+                  <dd>{{ 'modalidades.' + s.modalidad | translate }}</dd>
+                </div>
+              }
               @if (s.tema) {
                 <div>
                   <dt>{{ 'sesion.tema' | translate }}</dt>

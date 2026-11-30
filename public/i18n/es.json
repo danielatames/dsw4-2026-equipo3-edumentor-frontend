@@ -79,6 +79,10 @@
     "PRESENTACION": "Presentación",
     "OTRO": "Otro"
   },
+  "modalidades": {
+    "VIRTUAL": "Virtual",
+    "PRESENCIAL": "Presencial"
+  },
   "sesion": {
     "volver": "Volver al inicio",
     "cargando": "Cargando sesión…",
@@ -88,7 +92,8 @@
     "fecha": "Fecha y hora",
     "duracion": "Duración",
     "minutos": "{{n}} minutos",
-    "tema": "Tema"
+    "tema": "Tema",
+    "modalidad": "Modalidad"
   },
   "recursos": {
     "titulo": "Recursos de estudio",
@@ -187,6 +192,7 @@
     "fecha": "Fecha",
     "hora": "Hora de inicio",
     "duracion": "Duración",
+    "modalidad": "Modalidad",
     "tema": "Tema a tratar (opcional)",
     "enviar": "Solicitar sesión",
     "enviando": "Enviando…",
@@ -196,6 +202,7 @@
     "errorHora": "Seleccione una hora.",
     "errorPasada": "La fecha y la hora deben ser futuras.",
     "errorDuracion": "La duración debe estar entre {{min}} y {{max}} minutos.",
+    "errorModalidad": "Seleccione una modalidad.",
     "errorTema": "El tema no puede superar los 300 caracteres.",
     "avisoDisponibilidad": "Ese horario queda fuera de la disponibilidad del tutor, así que el sistema probablemente rechazará la solicitud.",
     "errorGenerico": "No se pudo solicitar la sesión."

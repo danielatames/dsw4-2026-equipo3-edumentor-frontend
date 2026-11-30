@@ -1,4 +1,4 @@
-import { EstadoSesion } from './tutoria.models';
+import { EstadoSesion, Modalidad } from './tutoria.models';
 
 export const ESTADOS_SESION: readonly EstadoSesion[] = [
   'SOLICITADA',
@@ -17,6 +17,7 @@ export interface SesionRequest {
   materiaId: number;
   fechaHora: string;
   duracionMinutos: number;
+  modalidad: Modalidad;
   tema: string | null;
 }
 
