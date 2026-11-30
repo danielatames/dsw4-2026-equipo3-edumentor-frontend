@@ -2,15 +2,7 @@ import { Component, ElementRef, input, output, viewChild } from '@angular/core';
 
 let siguienteId = 0;
 
-/**
- * Ventana de confirmación con los colores del tema activo.
- * Usa el elemento nativo <dialog>: con showModal() el navegador atrapa el foco,
- * oscurece el fondo y permite cerrar con Esc (accesible sin código extra).
- *
- * Uso:
- *   <app-dialogo-confirmacion #d titulo="..." textoConfirmar="..." textoCancelar="..." (confirmado)="hacerAlgo()" />
- *   <button (click)="d.abrir()">...</button>
- */
+
 @Component({
   selector: 'app-dialogo-confirmacion',
   template: `
@@ -79,12 +71,10 @@ let siguienteId = 0;
 })
 export class DialogoConfirmacionComponent {
   readonly titulo = input.required<string>();
-  /** Texto opcional debajo del título. */
   readonly mensaje = input<string>('');
   readonly textoConfirmar = input.required<string>();
   readonly textoCancelar = input.required<string>();
 
-  /** Se emite solo si el usuario eligió confirmar. */
   readonly confirmado = output<void>();
 
   private readonly dialogo = viewChild.required<ElementRef<HTMLDialogElement>>('dialogo');
@@ -103,14 +93,12 @@ export class DialogoConfirmacionComponent {
     this.dialogo().nativeElement.close();
   }
 
-  /** Se ejecuta al cerrar por cualquier vía (botones, Esc o clic fuera). */
   alCerrar(): void {
     if (this.aceptado) {
       this.confirmado.emit();
     }
   }
 
-  /** Un clic sobre el fondo oscuro (fuera de la tarjeta) equivale a cancelar. */
   clicEnFondo(evento: MouseEvent): void {
     if (evento.target === this.dialogo().nativeElement) {
       this.responder(false);

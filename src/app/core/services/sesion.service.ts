@@ -9,7 +9,6 @@ import { EstadoSesion, Sesion } from '../models/tutoria.models';
 export class SesionService {
   private readonly http = inject(HttpClient);
 
-  /** El backend decide qué ve cada rol: estudiante lo suyo, tutor lo que le piden, coordinador todo. */
   listar(estado?: EstadoSesion | null): Observable<Sesion[]> {
     let params = new HttpParams();
     if (estado) {
@@ -22,7 +21,6 @@ export class SesionService {
     return this.http.post<Sesion>(`${API_URL}/sesiones`, datos);
   }
 
-  /** PATCH /sesiones/{id}/{aceptar|rechazar|cancelar|iniciar|concluir} */
   ejecutar(id: number, accion: AccionSesion): Observable<Sesion> {
     return this.http.patch<Sesion>(`${API_URL}/sesiones/${id}/${accion}`, {});
   }

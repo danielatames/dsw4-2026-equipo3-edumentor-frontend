@@ -8,7 +8,6 @@ import { AuthService } from '../../../core/services/auth.service';
 import { ErrorApiService } from '../../../core/services/error-api.service';
 import { MateriaService } from '../../../core/services/materia.service';
 
-/** Cantidad de materias por página del catálogo. */
 const TAMANO_PAGINA = 10;
 
 @Component({
@@ -218,7 +217,6 @@ export class MateriasCatalogoComponent implements OnInit {
     this.cargar();
   }
 
-  /** La primera vez solo pide confirmación; el botón "Sí" la llama con confirmado = true. */
   eliminar(m: Materia, confirmado = false): void {
     if (!confirmado) {
       this.limpiarMensajes();
@@ -231,7 +229,6 @@ export class MateriasCatalogoComponent implements OnInit {
         this.procesando.set(null);
         this.confirmarId.set(null);
         this.mensaje.set(this.translate.instant('materias.eliminada'));
-        // Si se borró la última materia de la página, se vuelve a la anterior.
         if (this.materias().length === 1 && this.pagina() > 0) {
           this.pagina.update((p) => p - 1);
         }
@@ -241,7 +238,6 @@ export class MateriasCatalogoComponent implements OnInit {
       error: (e: HttpErrorResponse) => {
         this.procesando.set(null);
         this.confirmarId.set(null);
-        // 409 = la materia tiene sesiones asociadas y no se puede borrar.
         this.errorAccion.set(this.errores.mensaje(e, 'materias.errorEliminar'));
       },
     });
@@ -269,7 +265,6 @@ export class MateriasCatalogoComponent implements OnInit {
       });
   }
 
-  /** El backend no tiene un endpoint de carreras: se sacan de las materias existentes. */
   private cargarCarreras(): void {
     this.api.listar().subscribe({
       next: (r) => {
@@ -285,7 +280,6 @@ export class MateriasCatalogoComponent implements OnInit {
     this.confirmarId.set(null);
   }
 
-  /** Tras guardar, el formulario navega aquí con un aviso en history.state. */
   private leerMensajeDeNavegacion(): void {
     const estado = history.state as { materiaGuardada?: 'creada' | 'actualizada' | null } | null;
     if (estado?.materiaGuardada) {

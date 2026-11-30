@@ -279,7 +279,6 @@ export class SesionNuevaComponent implements OnInit {
         },
         error: (e: HttpErrorResponse) => {
           this.enviando.set(false);
-          // 409 = traslape con otra sesión; 422 = sin disponibilidad o fecha pasada; 400 = validación.
           this.errorEnvio.set(detalleProblema(e) ?? this.translate.instant('nuevaSesion.errorGenerico'));
         },
       });

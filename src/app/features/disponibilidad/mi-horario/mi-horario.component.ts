@@ -6,7 +6,6 @@ import { DIAS_SEMANA, DiaSemana, Disponibilidad } from '../../../core/models/ses
 import { DisponibilidadService } from '../../../core/services/disponibilidad.service';
 import { ErrorApiService } from '../../../core/services/error-api.service';
 
-/** La hora de fin debe ser posterior a la de inicio (misma regla que el backend). */
 function finDespuesDeInicio(grupo: AbstractControl): ValidationErrors | null {
   const inicio = grupo.get('horaInicio')?.value as string;
   const fin = grupo.get('horaFin')?.value as string;
@@ -15,10 +14,7 @@ function finDespuesDeInicio(grupo: AbstractControl): ValidationErrors | null {
 
 type CampoBloque = 'diaSemana' | 'horaInicio' | 'horaFin';
 
-/**
- * Pantalla del TUTOR para armar su horario semanal: agrega, edita y activa o
- * desactiva sus bloques. Los solapes los valida el backend (409) y aquí se muestra el mensaje.
- */
+
 @Component({
   selector: 'app-mi-horario',
   imports: [ReactiveFormsModule, TranslatePipe],
@@ -189,7 +185,6 @@ export class MiHorarioComponent implements OnInit {
     { validators: [finDespuesDeInicio] },
   );
 
-  /** Bloques agrupados de lunes a domingo y ordenados por hora de inicio. */
   readonly bloquesPorDia = computed(() =>
     DIAS_SEMANA.map((dia) => ({
       dia,
@@ -208,7 +203,6 @@ export class MiHorarioComponent implements OnInit {
     return c.touched && c.invalid;
   }
 
-  /** Datos para los aria-label: "Editar bloque del lunes de 08:00 a 10:00". */
   etiqueta(b: Disponibilidad): Record<string, string> {
     return {
       dia: this.translate.instant('dias.' + b.diaSemana),
@@ -240,13 +234,11 @@ export class MiHorarioComponent implements OnInit {
       },
       error: (e: HttpErrorResponse) => {
         this.enviando.set(false);
-        // 409 = se solapa con otro bloque activo; 422 = fin antes del inicio.
         this.error.set(this.errores.mensaje(e, 'horario.errorGuardar'));
       },
     });
   }
 
-  /** Carga el bloque en el formulario de arriba y lleva el foco ahí. */
   editar(b: Disponibilidad): void {
     this.limpiarMensajes();
     this.editandoId.set(b.id);
@@ -274,7 +266,6 @@ export class MiHorarioComponent implements OnInit {
       },
       error: (e: HttpErrorResponse) => {
         this.procesando.set(null);
-        // Al reactivar, el backend rechaza (409) si choca con otro bloque activo.
         this.error.set(this.errores.mensaje(e, 'horario.errorEstado'));
       },
     });

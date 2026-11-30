@@ -7,16 +7,12 @@ import { MateriaRequest } from '../../../core/models/sesion.models';
 import { ErrorApiService } from '../../../core/services/error-api.service';
 import { MateriaService } from '../../../core/services/materia.service';
 
-/** Límites iguales a los del backend (MateriaRequest.java). */
 const CREDITOS_MIN = 1;
 const CREDITOS_MAX = 12;
 
 type CampoMateria = 'codigoMateria' | 'nombreMateria' | 'carrera' | 'creditos';
 
-/**
- * Formulario del coordinador. La misma pantalla sirve para crear (/materias/nueva)
- * y para editar (/materias/:id/editar).
- */
+
 @Component({
   selector: 'app-materia-form',
   imports: [ReactiveFormsModule, RouterLink, TranslatePipe],
@@ -109,7 +105,6 @@ export class MateriaFormComponent implements OnInit {
   readonly creditosMin = CREDITOS_MIN;
   readonly creditosMax = CREDITOS_MAX;
 
-  /** Si la URL trae :id, el formulario está en modo edición. */
   private readonly id = Number(this.ruta.snapshot.paramMap.get('id')) || null;
   readonly esEdicion = this.id !== null;
 
@@ -184,7 +179,6 @@ export class MateriaFormComponent implements OnInit {
       },
       error: (e: HttpErrorResponse) => {
         this.enviando.set(false);
-        // 409 = el código ya existe; 400 = algún campo inválido según el backend.
         this.errorEnvio.set(this.errores.mensaje(e, 'materias.form.errorGenerico'));
       },
     });

@@ -7,7 +7,6 @@ export type EstadoSesion =
   | 'CONCLUIDA'
   | 'EVALUADA';
 
-/** Modalidad en la que se imparte una sesión de tutoría. */
 export type Modalidad = 'VIRTUAL' | 'PRESENCIAL';
 
 export const MODALIDADES: readonly Modalidad[] = ['VIRTUAL', 'PRESENCIAL'];

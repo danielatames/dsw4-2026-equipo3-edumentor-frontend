@@ -19,7 +19,6 @@ interface Confirmacion {
   accion: AccionSesion;
 }
 
-/** Acciones que piden confirmación antes de ejecutarse (no se pueden deshacer). */
 const ACCIONES_CON_CONFIRMACION: readonly AccionSesion[] = ['rechazar', 'cancelar'];
 
 @Component({
@@ -189,10 +188,7 @@ export class SesionesListaComponent implements OnInit {
     return puedeCancelarPorTiempo(s.fechaHora);
   }
 
-  /**
-   * Ejecuta una acción de la máquina de estados. Rechazar y cancelar piden confirmación:
-   * la primera vez solo se abre el aviso; el botón "Sí" la llama con confirmado = true.
-   */
+ 
   ejecutar(s: Sesion, accion: AccionSesion, confirmado = false): void {
     if (this.procesando() !== null) {
       return;
@@ -213,7 +209,6 @@ export class SesionesListaComponent implements OnInit {
       error: (e: HttpErrorResponse) => {
         this.procesando.set(null);
         this.errorAccion.set(detalleProblema(e) ?? this.translate.instant('sesiones.errorAccion'));
-        // El estado pudo cambiar en el servidor (otro usuario actuó antes): se refresca la lista.
         if (e.status === 409) {
           this.cargar(false);
         }
@@ -245,7 +240,6 @@ export class SesionesListaComponent implements OnInit {
     });
   }
 
-  /** Aplica la sesión devuelta por el servidor; si el filtro activo ya no la incluye, la quita. */
   private reemplazar(actualizada: Sesion): void {
     const filtro = this.filtro();
     this.sesiones.update((lista) =>
@@ -261,7 +255,6 @@ export class SesionesListaComponent implements OnInit {
     this.confirmacion.set(null);
   }
 
-  /** Tras reservar, el formulario navega aquí con un aviso en history.state. */
   private leerMensajeDeNavegacion(): void {
     const estado = history.state as { sesionCreada?: boolean } | null;
     if (estado?.sesionCreada) {

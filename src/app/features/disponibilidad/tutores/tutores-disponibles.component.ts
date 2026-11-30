@@ -13,10 +13,7 @@ interface DiaConBloques {
   bloques: Disponibilidad[];
 }
 
-/**
- * Consulta de horarios: muestra cada tutor con sus bloques activos de lunes a domingo.
- * La ven el estudiante (para decidir cuándo reservar) y el coordinador.
- */
+
 @Component({
   selector: 'app-tutores-disponibles',
   imports: [RouterLink, TranslatePipe],
@@ -122,7 +119,6 @@ export class TutoresDisponiblesComponent implements OnInit {
     this.filtro.set(valor ? Number(valor) : null);
   }
 
-  /** Solo los días en que el tutor atiende, de lunes a domingo y por hora. */
   porDia(t: TutorDisponible): DiaConBloques[] {
     return DIAS_SEMANA.map((dia) => ({
       dia,
